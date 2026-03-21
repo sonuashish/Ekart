@@ -101,13 +101,17 @@ pipeline {
 
         stage('EKS Configuration') {
             steps {
-                sh 'aws eks update-kubeconfig --region ap-south-1 --name project-cluster'
+                sh 'aws eks update-kubeconfig --region ap-south-1 --name project-cluster --kubeconfig /var/lib/jenkins/.kube/config'
             }
         }
 
         stage('Deploy to K8s') {
             steps {
-                sh 'kubectl apply -f deploymentservice.yml'
+                sh '''
+                    kubectl apply -f deploymentservice.yml
+                    kubectl rollout status deployment/ekart-deployment
+                    kubectl get pods -n default
+                '''
             }
         }
     }
