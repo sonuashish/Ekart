@@ -33,13 +33,21 @@ pipeline {
         stage('SonarQube analysis') {
             steps {
                 withSonarQubeEnv('sonar') {
-                    sh "${env.SCANNER_HOME}/bin/sonar-scanner \
-                        -Dsonar.projectKey=EKART \
-                        -Dsonar.projectName=EKART \
-                        -Dsonar.java.binaries=target/classes"
-                }
+                    withCredentials([string(credentialsId: 'sonar-token', variable: 'sonar-token')]) {
+                
+                    sh """
+                    ${env.SCANNER_HOME}/bin/sonar-scanner \
+                    -Dsonar.projectKey=EKART \
+                    -Dsonar.projectName=EKART \
+                    -Dsonar.sources=. \
+                    -Dsonar.java.binaries=target/classes \
+                    -Dsonar.login=${SONAR_TOKEN}
+                    """
+                
             }
         }
+    }
+}
 
         stage('OWASP Dependency Check') {
             steps {
