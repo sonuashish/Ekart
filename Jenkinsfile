@@ -81,15 +81,16 @@ pipeline {
             }
         }
 
-        stage('Push Image to Hub') {
+        stage('Push image to Hub') {
             steps {
-                // Fixed: Using usernamePassword to avoid the 'docker login -p' security warning
-                withCredentials([usernamePassword(credentialsId: 'dockerhub-pwd', 
-                                                 usernameVariable: 'DUSER', 
-                                                 passwordVariable: 'DPASS')]) {
-                    sh "echo ${DPASS} | docker login -u ${DUSER} --password-stdin"
+            script {
+                // Use 'string' instead of 'usernamePassword'
+                withCredentials([string(credentialsId: 'dockerhub-pwd', variable: 'DPASS')]) {
+                    // Hardcode the username here since the credential only contains the password
+                    sh "echo ${DPASS} | docker login -u ashishranjanmahato --password-stdin"
                     sh 'docker push ashishranjanmahato/ekart:latest'
-                }
+                 }
+              }
             }
         }
 
