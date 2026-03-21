@@ -7,8 +7,8 @@ pipeline {
     }
 
     tools {
-        maven 'maven3'
-        jdk 'jdk-17'
+        maven 'Maven3'
+        jdk 'JDK 17'
     }
 
     stages {
