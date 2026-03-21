@@ -26,14 +26,14 @@ pipeline {
 
         stage('unit tests') {
             steps {
-                sh "mvn test -DskipTests=true"
+                sh "mvn test"
             }
         }
 
         stage('SonarQube analysis') {
             steps {
                 withSonarQubeEnv('sonar') {
-                    withCredentials([string(credentialsId: 'sonar-token', variable: 'sonar-token')]) {
+                    withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
                 
                     sh """
                     ${env.SCANNER_HOME}/bin/sonar-scanner \
@@ -41,7 +41,7 @@ pipeline {
                     -Dsonar.projectName=EKART \
                     -Dsonar.sources=. \
                     -Dsonar.java.binaries=target/classes \
-                    -Dsonar.login=${sonar-token}
+                    -Dsonar.login=${SONAR_TOKEN}
                     """
                 
             }
