@@ -41,7 +41,7 @@ pipeline {
                     -Dsonar.projectName=EKART \
                     -Dsonar.sources=. \
                     -Dsonar.java.binaries=target/classes \
-                    -Dsonar.login=${SONAR_TOKEN}
+                    -Dsonar.login=${sonar-token}
                     """
                 
             }
