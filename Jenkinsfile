@@ -14,7 +14,7 @@ pipeline {
     stages {
         stage('git checkout') {
             steps {
-                git branch: 'master', url: 'https://github.com/sonuashish/Ekart.git'
+                git branch: 'main', url: 'https://github.com/sonuashish/Ekart.git'
             }
         }
 
