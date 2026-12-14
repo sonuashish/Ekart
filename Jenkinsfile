@@ -69,9 +69,9 @@ pipeline {
 
         stage('Deploy to Nexus') {
             steps {
-                withMaven(globalMavenSettingsConfig: 'c06e1dc2-2c36-4308-b708-b832e61d4da2',
-                          jdk: 'JDK 17',
-                          maven: 'Maven3',
+                withMaven(globalMavenSettingsConfig: 'global-maven',
+                          jdk: 'jdk-17',
+                          maven: 'maven3',
                           traceability: true) {
                     sh 'mvn deploy -DskipTests=true'
                 }
