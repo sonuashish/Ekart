@@ -1,18 +1,17 @@
-# Use a more modern, secure base image if possible (e.g., openjdk:17-jdk-alpine)
-FROM openjdk:8u151-jdk-alpine3.7
+
+# Java 8 runtime for the current Spring Boot 1.5 application
+FROM amazoncorretto:8u514-al2023-jre
+
+WORKDIR /opt/ekart
+
+# Copy the packaged application and assign ownership
+COPY --chown=10001:10001 \
+    target/shopping-cart-0.0.1-SNAPSHOT.jar \
+    /opt/ekart/app.jar
+
+# Run as a non-root numeric user
+USER 10001:10001
 
 EXPOSE 8070
 
-# FIX 1: Use 'key=value' syntax to resolve the LegacyKeyValueFormat warning
-ENV APP_HOME=/usr/src/app
-
-# It is good practice to create the directory before copying
-RUN mkdir -p $APP_HOME
-
-COPY target/shopping-cart-0.0.1-SNAPSHOT.jar $APP_HOME/app.jar
-
-WORKDIR $APP_HOME
-
-# FIX 2: Use JSON array format for ENTRYPOINT (JSONArgsRecommended warning)
-# FIX 3: Removed 'exec' as the JSON array handles signal forwarding correctly
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-Djava.io.tmpdir=/tmp", "-jar", "/opt/ekart/app.jar"]
